@@ -1,0 +1,178 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <defs>
+    <style>
+      .forest { fill: #2d5016; }
+      .river { fill: #4a90e2; }
+      .beach { fill: #f4d03f; }
+      .sea { fill: #1e90ff; }
+      .road { fill: #d4a574; stroke: #8b7355; stroke-width: 2; }
+      .building { fill: #c41e3a; stroke: #8b0000; stroke-width: 1; }
+      .terrain-label { font-size: 18px; font-weight: bold; fill: white; text-anchor: middle; font-family: Arial; }
+      .feature-label { font-size: 14px; fill: black; font-family: Arial; font-weight: bold; }
+      .legend-text { font-size: 12px; fill: black; font-family: Arial; }
+      .title { font-size: 24px; font-weight: bold; fill: #000; font-family: Arial; text-anchor: middle; }
+      .approach-arrow { stroke: red; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .defense-zone { stroke: green; stroke-width: 2; fill: none; stroke-dasharray: 5,5; }
+      .key-terrain { stroke: #ff6600; stroke-width: 3; fill: none; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="red" />
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="green" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="600" y="30" class="title">FLOCARK TACTICAL MAP - SILVER STRAND REGION</text>
+
+  <!-- SEA (Background) -->
+  <rect x="0" y="550" width="1200" height="250" class="sea"/>
+  <text x="600" y="700" class="terrain-label" style="font-size: 20px;">CARIBBEAN SEA</text>
+
+  <!-- BEACH -->
+  <rect x="0" y="500" width="1200" height="50" class="beach"/>
+  <text x="600" y="525" class="feature-label" style="fill: #d4a574; text-anchor: middle;">SILVER STRAND BEACH [AMPHIBIOUS APPROACH - LANE 3]</text>
+
+  <!-- FOREST (North/West) -->
+  <ellipse cx="250" cy="180" rx="200" ry="150" class="forest"/>
+  <text x="250" y="185" class="terrain-label">DENSE FOREST</text>
+  <text x="250" y="210" class="feature-label" style="fill: white; font-size: 12px;">(LANE 4)</text>
+
+  <!-- RIVER -->
+  <path d="M 450 80 Q 500 150, 550 250 Q 600 350, 650 450" class="river" stroke-width="40"/>
+  <text x="480" y="250" class="feature-label" style="fill: white; font-size: 14px;">SILVER STRAND RIVER</text>
+
+  <!-- ISOLATED ROAD -->
+  <rect x="550" y="200" width="400" height="30" class="road"/>
+  <text x="750" y="225" class="feature-label" style="text-anchor: middle;">ISOLATED ROAD (LANE 1 - CANALIZED)</text>
+
+  <!-- GG'S MANSION (Key Terrain) -->
+  <rect x="320" y="220" width="60" height="60" class="building"/>
+  <rect x="330" y="230" width="40" height="30" style="fill: #8b0000;"/>
+  <circle cx="340" cy="220" r="5" style="fill: #ff0000;"/>
+  <text x="350" y="310" class="feature-label" style="text-anchor: middle; font-size: 13px;">GG's MANSION</text>
+  <text x="350" y="328" class="feature-label" style="text-anchor: middle; font-size: 11px; fill: #ff6600;">[KEY TERRAIN]</text>
+
+  <!-- RIVER CROSSING POINT -->
+  <circle cx="550" cy="280" r="15" style="fill: none; stroke: #ff6600; stroke-width: 3;"/>
+  <text x="550" y="320" class="feature-label" style="text-anchor: middle;">River Crossing</text>
+  <text x="550" y="340" class="feature-label" style="text-anchor: middle; font-size: 11px; fill: #ff6600;">[VITAL GND]</text>
+
+  <!-- GG'S CHURCH (Key Terrain) -->
+  <rect x="700" y="340" width="50" height="50" class="building"/>
+  <polygon points="725,340 715,320 735,320" style="fill: #ffd700;"/>
+  <text x="725" y="420" class="feature-label" style="text-anchor: middle; font-size: 13px;">GG's CHURCH</text>
+  <text x="725" y="438" class="feature-label" style="text-anchor: middle; font-size: 11px; fill: #ff6600;">[KEY TERRAIN - OBSERVATION]</text>
+
+  <!-- SILVER STRAND VILLAGE (Primary Objective) -->
+  <g id="village">
+    <rect x="820" y="380" width="35" height="35" class="building"/>
+    <rect x="870" y="390" width="30" height="30" class="building"/>
+    <rect x="910" y="370" width="40" height="40" class="building"/>
+    <rect x="825" y="450" width="35" height="35" class="building"/>
+    <rect x="885" y="460" width="35" height="35" class="building"/>
+    <text x="870" y="530" class="feature-label" style="text-anchor: middle; font-size: 14px; font-weight: bold;">SILVER STRAND VILLAGE</text>
+    <text x="870" y="548" class="feature-label" style="text-anchor: middle; font-size: 11px; fill: #ff6600;">[PRIMARY OBJECTIVE]</text>
+  </g>
+
+  <!-- VILLAGE DUMPSITE (Hazard) -->
+  <circle cx="1000" cy="420" r="30" style="fill: #8b7355; opacity: 0.6;"/>
+  <text x="1000" y="435" class="feature-label" style="fill: white; text-anchor: middle; font-size: 10px;">DUMPSITE</text>
+  <text x="1000" y="480" class="feature-label" style="text-anchor: middle; font-size: 10px;">[HAZARD]</text>
+
+  <!-- APPROACH ROUTES (Rated) -->
+  <!-- Central Approach (Most Favorable) ★★★★★ -->
+  <path d="M 750 200 Q 800 250, 850 350" class="approach-arrow" stroke="green" stroke-width="3"/>
+  <circle cx="750" cy="200" r="8" style="fill: green; opacity: 0.7;"/>
+  <text x="700" y="190" class="feature-label" style="fill: green; font-size: 11px;">CENTRAL</text>
+  <text x="700" y="205" class="feature-label" style="fill: green; font-size: 10px;">★★★★★</text>
+
+  <!-- Eastern Approach (Easy but High Risk) ★★★☆☆ -->
+  <path d="M 950 200 Q 920 280, 890 350" class="approach-arrow" stroke="orange" stroke-width="2"/>
+  <circle cx="950" cy="200" r="8" style="fill: orange; opacity: 0.7;"/>
+  <text x="980" y="190" class="feature-label" style="fill: orange; font-size: 11px;">EASTERN</text>
+  <text x="980" y="205" class="feature-label" style="fill: orange; font-size: 10px;">★★★☆☆</text>
+
+  <!-- Northern Approach (Moderate) ★★★★☆ -->
+  <path d="M 550 100 Q 600 200, 680 300" class="approach-arrow" stroke="blue" stroke-width="2"/>
+  <circle cx="550" cy="100" r="8" style="fill: blue; opacity: 0.7;"/>
+  <text x="470" y="90" class="feature-label" style="fill: blue; font-size: 11px;">NORTHERN</text>
+  <text x="470" y="105" class="feature-label" style="fill: blue; font-size: 10px;">★★★★☆</text>
+
+  <!-- Western Approach (Most Difficult) ★★☆☆☆ -->
+  <path d="M 200 250 Q 350 300, 550 350" class="approach-arrow" stroke="purple" stroke-width="2"/>
+  <circle cx="200" cy="250" r="8" style="fill: purple; opacity: 0.7;"/>
+  <text x="150" y="240" class="feature-label" style="fill: purple; font-size: 11px;">WESTERN</text>
+  <text x="150" y="255" class="feature-label" style="fill: purple; font-size: 10px;">★★☆☆☆</text>
+
+  <!-- Amphibious Approach (Specialized) ★★★☆☆ -->
+  <path d="M 600 480 Q 750 450, 880 420" class="approach-arrow" stroke="cyan" stroke-width="2"/>
+  <circle cx="600" cy="480" r="8" style="fill: cyan; opacity: 0.7;"/>
+  <text x="650" y="495" class="feature-label" style="fill: cyan; font-size: 10px;">AMPHIBIOUS</text>
+
+  <!-- DEFENSIVE ZONES -->
+  <!-- Primary Defense Line (Road blocking) -->
+  <line x1="300" y1="235" x2="900" y2="235" class="defense-zone" stroke="green"/>
+  <text x="150" y="250" class="feature-label" style="fill: green; font-size: 11px;">PRIMARY DEFENSE</text>
+
+  <!-- Secondary Defense (River) -->
+  <line x1="450" y1="280" x2="650" y2="280" class="defense-zone" stroke="darkgreen"/>
+  <text x="450" y="265" class="feature-label" style="fill: darkgreen; font-size: 10px;">SECONDARY</text>
+
+  <!-- KEY TERRAIN BOXES -->
+  <circle cx="350" cy="255" r="40" class="key-terrain"/>
+  <circle cx="725" cy="365" r="45" class="key-terrain"/>
+  <circle cx="870" cy="415" r="50" class="key-terrain"/>
+
+  <!-- LEGEND -->
+  <rect x="20" y="600" width="300" height="180" style="fill: white; stroke: black; stroke-width: 2; opacity: 0.95;"/>
+  <text x="30" y="620" class="feature-label" style="font-size: 13px; font-weight: bold;">LEGEND:</text>
+
+  <line x1="30" y1="635" x2="60" y2="635" stroke="green" stroke-width="3"/>
+  <text x="70" y="640" class="legend-text">Primary Defensive Axis</text>
+
+  <line x1="30" y1="655" x2="60" y2="655" stroke="red" stroke-width="2"/>
+  <text x="70" y="660" class="legend-text">Approach Route</text>
+
+  <circle cx="45" cy="680" r="6" style="fill: none; stroke: #ff6600; stroke-width: 2;"/>
+  <text x="70" y="685" class="legend-text">Key Terrain</text>
+
+  <rect x="30" y="695" width="12" height="12" class="forest"/>
+  <text x="70" y="705" class="legend-text">Forest</text>
+
+  <line x1="30" y1="720" x2="60" y2="720" stroke="#4a90e2" stroke-width="4"/>
+  <text x="70" y="725" class="legend-text">River</text>
+
+  <rect x="30" y="735" width="12" height="12" class="beach"/>
+  <text x="70" y="745" class="legend-text">Beach</text>
+
+  <!-- APPROACH RATINGS LEGEND -->
+  <rect x="880" y="600" width="300" height="180" style="fill: white; stroke: black; stroke-width: 2; opacity: 0.95;"/>
+  <text x="890" y="620" class="feature-label" style="font-size: 13px; font-weight: bold;">APPROACH RATINGS:</text>
+
+  <circle cx="910" cy="642" r="6" style="fill: green; opacity: 0.7;"/>
+  <text x="930" y="647" class="legend-text">CENTRAL (★★★★★) - Most Favorable</text>
+
+  <circle cx="910" cy="662" r="6" style="fill: blue; opacity: 0.7;"/>
+  <text x="930" y="667" class="legend-text">NORTHERN (★★★★☆) - Moderate</text>
+
+  <circle cx="910" cy="682" r="6" style="fill: orange; opacity: 0.7;"/>
+  <text x="930" y="687" class="legend-text">EASTERN (★★★☆☆) - High Risk</text>
+
+  <circle cx="910" cy="702" r="6" style="fill: purple; opacity: 0.7;"/>
+  <text x="930" y="707" class="legend-text">WESTERN (★★☆☆☆) - Difficult</text>
+
+  <circle cx="910" cy="722" r="6" style="fill: cyan; opacity: 0.7;"/>
+  <text x="930" y="727" class="legend-text">AMPHIBIOUS (★★★☆☆) - Specialized</text>
+
+  <!-- COMPASS ROSE -->
+  <g transform="translate(100, 100)">
+    <circle cx="0" cy="0" r="20" style="fill: none; stroke: black; stroke-width: 1;"/>
+    <line x1="0" y1="-25" x2="0" y2="25" stroke="black" stroke-width="1"/>
+    <line x1="-25" y1="0" x2="25" y2="0" stroke="black" stroke-width="1"/>
+    <polygon points="0,-30 5,-15 -5,-15" style="fill: red;"/>
+    <text x="0" y="-35" class="feature-label" style="text-anchor: middle; font-size: 12px; font-weight: bold;">N</text>
+  </g>
+</svg>
